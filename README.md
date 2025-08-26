@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Simple Login – Next.js + TypeScript + Tailwind v4.1 + shadcn-style UI
 
-## Getting Started
+A minimal App Router project showing **client-side auth** with **Zod** (Iranian mobile formats), **localStorage session**, **theme switching** via `next-themes`, and a two-page flow: **Login → Dashboard** (dashboard is `/`).
 
-First, run the development server:
+---
+
+## Features (interview checklist)
+
+- ✅ Next.js **App Router** + **TypeScript**
+- ✅ Tailwind **v4.1** (via `@tailwindcss/postcss`)
+- ✅ Minimal shadcn-style UI: Button, Input, Label, Spinner
+- ✅ **Zod** client-side validation for Iranian mobile:
+  - `09*********`, `00989*********`, `+989*********`
+- ✅ Fetch demo user from `https://randomuser.me/api/?results=1&nat=us`
+- ✅ Store “session” in **localStorage**
+- ✅ Dashboard `/` shows welcome, **logout** clears storage and redirects to `/login`
+- ✅ **Responsive**, **accessible**, concise comments
+- ✅ **Theme switcher** (light/dark/system) with `next-themes`
+- ✅ Layout + metadata
+
+---
+
+## Quick start
+
+> Prereqs: Node 18+ / 20+
 
 ```bash
+# 1) Install deps
+npm install
+
+# If you created a bare C-N-A project, add required packages:
+npm i tailwindcss @tailwindcss/postcss zod clsx class-variance-authority lucide-react
+
+# 2) (If missing) Dev types
+npm i -D @types/react @types/react-dom @types/node
+
+# 3) Run
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# open http://localhost:3000
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
+/* 
+  Global resets & theme helpers
+  Tailwind v4 already includes a modern reset,
+  so you only need a few custom rules here.
+*/
+
+/* Make both schemes available (helps native UI controls) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+/* Smooth transitions when switching theme */
+* {
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease, fill 0.2s ease, stroke 0.2s ease;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Ensure the app takes full height */
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  height: 100%;
+}
+
+/* Reusable container utility */
+.container-size {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+/* Accessible focus styles */
+:where(button, [role="button"], input, a, select, textarea):focus-visible {
+  outline: 2px solid #3b82f6; /* Tailwind blue-500 hex value */
+  outline-offset: 2px;
 }
